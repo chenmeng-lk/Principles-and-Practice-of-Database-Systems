@@ -1,0 +1,28 @@
+ -- 6) 查找相似的理财客户
+--   请用一条SQL语句实现该查询：
+select * 
+from(
+    select *,rank() over(partition by pac order by common desc,pbc asc) as crank
+    from( 
+        select distinct a.pro_c_id as pac,#左边客户编号
+            b.pro_c_id as pbc, count(b.pro_c_id) as common#相似客户编号及相似度（b表客户和a买了相同产品，count产品总数）
+        from property as a 
+        join(
+            select distinct pro_c_id, pro_pif_id#理财产品客户编号和产品编号
+            from property
+            where pro_type=1 
+        )as b
+        on b.pro_pif_id=a.pro_pif_id#买了相同产品
+        where pro_type=1 and b.pro_c_id!=a.pro_c_id#b和a不是同一人
+        group by a.pro_c_id, b.pro_c_id
+    )as c
+)as d
+where crank<3
+
+
+
+
+
+
+
+/*  end  of  your code  */

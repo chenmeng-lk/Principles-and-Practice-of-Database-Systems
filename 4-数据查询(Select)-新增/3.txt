@@ -1,0 +1,39 @@
+   -- 3) 查询购买了所有畅销理财产品的客户
+--   请用一条SQL语句实现该查询：
+select pro_c_id
+from
+(
+   select distinct pro_c_id,pro_pif_id #某个用户购买的畅销理财产品
+   from property
+   where pro_type=1 and pro_pif_id in(
+      #持有人数超过2的理财产品
+      select distinct pro_pif_id
+      from(
+         select distinct pro_c_id,pro_pif_id from property 
+         where pro_type=1
+      )as a1
+      group by pro_pif_id 
+      having count(*)>2
+   )
+)a2,
+(
+   select count(*) as all_cnt#所有的畅销理财产品数
+   from(
+      select distinct pro_pif_id
+      from(
+         select distinct pro_c_id,pro_pif_id from property 
+         where pro_type=1
+      )as a3
+      group by pro_pif_id 
+      having count(*)>2
+   )as a4
+)a5
+group by pro_c_id,a5.all_cnt
+having count(*)=a5.all_cnt;
+
+
+
+
+
+
+/*  end  of  your code  */

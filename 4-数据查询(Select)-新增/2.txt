@@ -1,0 +1,27 @@
+  -- 2) 投资积极且偏好理财类产品的客户
+--   请用一条SQL语句实现该查询：
+with table1 as#投资理财产品个数
+(
+    select pro_c_id,count(distinct(pro_pif_id)) as cnt1
+    from property
+    where pro_type = 1
+    group by pro_c_id
+),
+table3 as#基金产品个数
+(
+    select pro_c_id,count(distinct(pro_pif_id)) as cnt3
+    from property
+    where pro_type = 3
+    group by pro_c_id
+)
+select distinct property.pro_c_id from property
+join table1 on property.pro_c_id = table1.pro_c_id
+join table3 on property.pro_c_id = table3.pro_c_id
+where cnt1>=3 and cnt1 > cnt3;#投资积极的客户，且偏好理财产品
+
+
+
+
+
+
+/*  end  of  your code  */
